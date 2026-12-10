@@ -138,7 +138,7 @@ public class VanillaProjectiles {
         float k = Mth.sin(-f * (float) (Math.PI / 180.0));
         Vec3 p = position.add(new Vec3(0, 0.10000000149011612, 0));
         position = new Vec3(p.x - i * 0.3,p.y,p.z - h * 0.3);
-        Vec3 vec3d = new Vec3(-i, Mth.clamp(-(k / j), -5.0F, 5.0F), -h);
+        Vec3 vec3d = new Vec3(-i, Math.clamp(-(k / j), -5.0F, 5.0F), -h);
         double m = vec3d.length();
         vec3d = vec3d.multiply(
             0.6 / m + 0.5,

@@ -97,7 +97,7 @@ public class MyConfigListWidget extends ContainerObjectSelectionList<MyConfigLis
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             if(this.isEnabledSupplier != null && !this.isEnabledSupplier.getAsBoolean()) return;
             Font textextractRenderStateer = Minecraft.getInstance().font;
             int textX = getContentX() + getContentWidth() / 2;
@@ -132,11 +132,11 @@ public class MyConfigListWidget extends ContainerObjectSelectionList<MyConfigLis
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             if(this.isEnabledSupplier != null && !this.isEnabledSupplier.getAsBoolean()) return;
             this.button.setY(this.getContentY() + (this.getContentHeight() - this.button.getHeight()) / 2);
             this.button.setX(this.getContentWidth() - this.button.getWidth() - 10);
-            this.button.extractRenderState(context, mouseX, mouseY, tickDelta);
+            this.button.extractRenderState(context);
 
             if(this.name == null) return;
 
@@ -157,7 +157,7 @@ public class MyConfigListWidget extends ContainerObjectSelectionList<MyConfigLis
         @Override
         public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
             if (this.button.mouseClicked(click, doubleClick)) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 if(this.option != null){
                     this.button.setMessage(Component.literal(this.option.getValueAsTranslatedString()));
                 }
@@ -185,11 +185,11 @@ public class MyConfigListWidget extends ContainerObjectSelectionList<MyConfigLis
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             if(this.isEnabledSupplier != null && !this.isEnabledSupplier.getAsBoolean()) return;
             this.slider.setY(this.getContentY() + (this.getContentHeight() - this.slider.getHeight()) / 2);
             this.slider.setX(this.getContentWidth() - this.slider.getWidth() - 10);
-            this.slider.extractRenderState(context, mouseX, mouseY, tickDelta);
+            this.slider.extractRenderState(context);
 
             if(this.name == null) return;
 

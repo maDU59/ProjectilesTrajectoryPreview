@@ -1,13 +1,12 @@
 package fr.madu59.ptp.util;
 
-import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -18,7 +17,7 @@ public class RenderUtils {
     private static final float LINE_WIDTH = 2.0f;
     private static final Minecraft client = Minecraft.getInstance();
 
-    public static void renderFilledBox(LevelRenderContext context, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, float[] colorComponents, float alpha) {
+    public static void renderFilledBox(LevelSubmitContext context, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, float[] colorComponents, float alpha) {
         PoseStack poseStack = context.poseStack();
         Vec3 camera = client.gameRenderer.mainCamera().position();
 
@@ -30,7 +29,7 @@ public class RenderUtils {
         poseStack.popPose();
     }
 
-    public static void renderBox(LevelRenderContext context, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, float[] colorComponents, float alpha) {
+    public static void renderBox(LevelSubmitContext context, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, float[] colorComponents, float alpha) {
         PoseStack poseStack = context.poseStack();
         Vec3 camera = client.gameRenderer.mainCamera().position();
 
@@ -42,7 +41,7 @@ public class RenderUtils {
         poseStack.popPose();
     }
 
-    public static void renderVector(LevelRenderContext context, PoseStack poseStack, RenderType renderType, Vector3f vector3f, Vec3 vec3, int i) {
+    public static void renderVector(LevelSubmitContext context, PoseStack poseStack, RenderType renderType, Vector3f vector3f, Vec3 vec3, int i) {
         context.submitNodeCollector().submitCustomGeometry(poseStack, renderType, (Pose pose, VertexConsumer vertexConsumer) -> {
             vertexConsumer.addVertex(pose, vector3f).setColor(i).setNormal(pose, (float)vec3.x, (float)vec3.y, (float)vec3.z).setLineWidth(LINE_WIDTH);
             vertexConsumer.addVertex(pose, (float)((double)vector3f.x() + vec3.x), (float)((double)vector3f.y() + vec3.y), (float)((double)vector3f.z() + vec3.z)).setColor(i).setNormal(pose, (float)vec3.x, (float)vec3.y, (float)vec3.z).setLineWidth(LINE_WIDTH);
@@ -51,11 +50,11 @@ public class RenderUtils {
 
 
 
-    private static void addChainedFilledBoxVertices(LevelRenderContext context, PoseStack poseStack, RenderType renderType, double d, double e, double f, double g, double h, double i, float j, float k, float l, float m) {
+    private static void addChainedFilledBoxVertices(LevelSubmitContext context, PoseStack poseStack, RenderType renderType, double d, double e, double f, double g, double h, double i, float j, float k, float l, float m) {
         addChainedFilledBoxVertices(context, poseStack, renderType, (float)d, (float)e, (float)f, (float)g, (float)h, (float)i, j, k, l, m);
     }
 
-    private static void addChainedFilledBoxVertices(LevelRenderContext context, PoseStack poseStack, RenderType renderType, float f, float g, float h, float i, float j, float k, float l, float m, float n, float o) {
+    private static void addChainedFilledBoxVertices(LevelSubmitContext context, PoseStack poseStack, RenderType renderType, float f, float g, float h, float i, float j, float k, float l, float m, float n, float o) {
         context.submitNodeCollector().submitCustomGeometry(poseStack, renderType, (Pose pose, VertexConsumer vertexConsumer) -> {
 
             // X-
@@ -96,11 +95,11 @@ public class RenderUtils {
         });
     }
 
-    private static void renderLineBox(LevelRenderContext context, PoseStack poseStack, RenderType renderType, double d, double e, double f, double g, double h, double i, float j, float k, float l, float m) {
+    private static void renderLineBox(LevelSubmitContext context, PoseStack poseStack, RenderType renderType, double d, double e, double f, double g, double h, double i, float j, float k, float l, float m) {
         renderLineBox(context, poseStack, renderType, d, e, f, g, h, i, j, k, l, m, j, k, l);
     }
 
-    private static void renderLineBox(LevelRenderContext context, PoseStack poseStack, RenderType renderType, double d, double e, double f, double g, double h, double i, float j, float k, float l, float m, float n, float o, float p) {
+    private static void renderLineBox(LevelSubmitContext context, PoseStack poseStack, RenderType renderType, double d, double e, double f, double g, double h, double i, float j, float k, float l, float m, float n, float o, float p) {
         float q = (float)d;
         float r = (float)e;
         float s = (float)f;

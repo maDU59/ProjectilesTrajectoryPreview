@@ -80,9 +80,9 @@ public class PtpConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        this.list.extractRenderState(context, mouseX, mouseY, delta);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        this.list.extractRenderState(context);
+        super.extractRenderState(context);
         context.centeredText(this.font, this.title, this.width / 2, 15, 0xFFFFFF);
     }
 }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.joml.Vector3f;
@@ -50,7 +51,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 
 public class PtpClient implements ClientModInitializer {
 
@@ -96,7 +96,7 @@ public class PtpClient implements ClientModInitializer {
                 serverHasMod = true;
         });
         
-        LevelRenderEvents.AFTER_SOLID_FEATURES.register(context -> {
+        LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
             renderOverlay(context);
         });
 
@@ -107,7 +107,7 @@ public class PtpClient implements ClientModInitializer {
         });
     }
 
-    public static void renderOverlay(LevelRenderContext context) {
+    public static void renderOverlay(LevelSubmitContext context) {
         Player player = client.player;
         if (player == null) return;
 
@@ -134,7 +134,7 @@ public class PtpClient implements ClientModInitializer {
         }
     }
 
-    private static void showItemTrajectory(LevelRenderContext context, Player player, ProjectileData projectileData, int handMultiplier) {
+    private static void showItemTrajectory(LevelSubmitContext context, Player player, ProjectileData projectileData, int handMultiplier) {
         if(!isEnabled(projectileData)) return;
         float tickProgress = getTickProgress();
         Vec3 eye = player.getEyePosition(tickProgress);
@@ -148,7 +148,7 @@ public class PtpClient implements ClientModInitializer {
         renderTrajectory(context, previewImpact.trajectoryPoints, handToEyeDelta, color, previewImpact.hasHit);
     }
 
-    private static void showProjectileTrajectory(LevelRenderContext context, Player player, List<ProjectileData> projectileDataList, int handMultiplier) {
+    private static void showProjectileTrajectory(LevelSubmitContext context, Player player, List<ProjectileData> projectileDataList, int handMultiplier) {
         float tickProgress = getTickProgress();
         Vec3 eye = player.getEyePosition(tickProgress);
 
@@ -209,7 +209,7 @@ public class PtpClient implements ClientModInitializer {
         return right.scale(handMultiplier * offset.x).add(up.scale(offset.y)).add(forward.scale(offset.z)).add(eye.subtract(startPos));
     }
 
-    private static void renderTrajectory(LevelRenderContext context, List<Vec3> trajectoryPoints, Vec3 handToEyeDelta, int color, boolean hasHit) {
+    private static void renderTrajectory(LevelSubmitContext context, List<Vec3> trajectoryPoints, Vec3 handToEyeDelta, int color, boolean hasHit) {
         Vec3 cam = client.gameRenderer.mainCamera().position();
         PoseStack matrices = context.poseStack();
         RenderType renderType = RenderTypes.LINES;
