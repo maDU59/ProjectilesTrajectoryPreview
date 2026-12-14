@@ -4,37 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import fr.madu59.ptp.util.PlayerUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.joml.Vector3f;
-
-import fr.madu59.ptp.config.Option;
-import fr.madu59.ptp.config.SettingsManager;
-import fr.madu59.ptp.config.configscreen.PtpConfigScreen;
-import fr.madu59.ptp.physics.PhysicsStep;
-import fr.madu59.ptp.physics.PreviewImpact;
-import fr.madu59.ptp.physics.ProjectileData;
-import fr.madu59.ptp.registry.ProjectileRegistry;
-import fr.madu59.ptp.util.RenderUtils;
-import fr.madu59.ptp.HandshakeNetworking.HANDSHAKE_C2SPayload;
-import fr.madu59.ptp.HandshakeNetworking.HANDSHAKE_S2CPayload;
-import fr.madu59.ptp.compat.ModCompat;
-
-import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.vertex.PoseStack;
-
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
@@ -51,7 +25,32 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+
+import fr.madu59.ptp.HandshakeNetworking.HANDSHAKE_C2SPayload;
+import fr.madu59.ptp.HandshakeNetworking.HANDSHAKE_S2CPayload;
+import fr.madu59.ptp.compat.ModCompat;
+import fr.madu59.ptp.config.Option;
+import fr.madu59.ptp.config.SettingsManager;
+import fr.madu59.ptp.config.configscreen.PtpConfigScreen;
+import fr.madu59.ptp.physics.PhysicsStep;
+import fr.madu59.ptp.physics.PreviewImpact;
+import fr.madu59.ptp.physics.ProjectileData;
+import fr.madu59.ptp.registry.ProjectileRegistry;
+import fr.madu59.ptp.util.PlayerUtils;
+import fr.madu59.ptp.util.RenderUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.joml.Vector3f;
 
 public class PtpClient implements ClientModInitializer {
 
