@@ -21,6 +21,8 @@
   "ptp.config.highlight_opacity_desc": "Set the opacity level of the highlight.",
   "ptp.config.enable_offhand":"Enable offhand trajectory",
   "ptp.config.enable_offhand_desc":"Toggle trajectory visibility for offhand projectiles",
+  "ptp.config.enable_other_players_trajectories_in_spectator":"Enable other players' trajectories in spectator mode",
+  "ptp.config.enable_other_players_trajectories_in_spectator_desc":"Toggle the visibility of other players' projectile trajectories in spectator mode.",
   "ptp.config.trajectory-previsualization": "TRAJECTORY PREVISUALIZATION",
   "ptp.config.target-outlining":"TARGET OUTLINING",
   "ptp.config.target-highlighting":"TARGET HIGHLIGHTING",

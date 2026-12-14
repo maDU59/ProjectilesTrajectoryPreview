@@ -43,6 +43,7 @@ public class PtpConfigScreen extends Screen {
         list.button(SettingsManager.TRAJECTORY_OPACITY).indent().build();
         list.button(SettingsManager.TRAJECTORY_STYLE).indent().build();
         list.button(SettingsManager.ENABLE_OFFHAND).indent().build();
+        list.button(SettingsManager.ENABLE_OTHER_PLAYERS_TRAJECTORIES_IN_SPECTATOR).indent().build();
         list.category("ptp.config.target-outlining").build();
         list.button(SettingsManager.OUTLINE_TARGETS).build();
         list.button(SettingsManager.OUTLINE_COLOR).indent().build();

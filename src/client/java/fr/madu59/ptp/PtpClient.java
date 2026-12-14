@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import fr.madu59.ptp.util.PlayerUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.joml.Vector3f;
@@ -96,9 +97,7 @@ public class PtpClient implements ClientModInitializer {
                 serverHasMod = true;
         });
         
-        LevelRenderEvents.AFTER_SOLID_FEATURES.register(context -> {
-            renderOverlay(context);
-        });
+        LevelRenderEvents.AFTER_SOLID_FEATURES.register(PtpClient::renderTrajectories);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.consumeClick()) {
@@ -107,8 +106,13 @@ public class PtpClient implements ClientModInitializer {
         });
     }
 
-    public static void renderOverlay(LevelRenderContext context) {
-        Player player = client.player;
+    public static void renderTrajectories(LevelRenderContext context) {
+        for (Player player : PlayerUtils.getPlayers()){
+            renderTrajectory(context, player);
+        }
+    }
+
+    public static void renderTrajectory(LevelRenderContext context, Player player) {
         if (player == null) return;
 
         interactionHand = InteractionHand.MAIN_HAND;

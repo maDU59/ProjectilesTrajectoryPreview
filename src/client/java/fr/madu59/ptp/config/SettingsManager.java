@@ -5,7 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import fr.madu59.ptp.Ptp;
-import fr.madu59.ptp.config.SettingsManager;
 
 import java.lang.Math;
 import java.io.*;
@@ -174,6 +173,13 @@ public class SettingsManager {
         "item.minecraft.fishing_rod",
         "ptp.config.toggle_fishingrod_desc",
         true
+    );
+
+    public static Option<Boolean> ENABLE_OTHER_PLAYERS_TRAJECTORIES_IN_SPECTATOR = loadOptionWithDefaults(
+            "ENABLE_OTHER_PLAYERS_TRAJECTORIES_IN_SPECTATOR",
+            "ptp.config.enable_other_players_trajectories_in_spectator",
+            "ptp.config.enable_other_players_trajectories_in_spectator_desc",
+            true
     );
 
     public static List<String> getAllOptionsId(){
