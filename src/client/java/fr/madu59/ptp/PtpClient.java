@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.joml.Vector3f;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -48,9 +53,6 @@ import fr.madu59.ptp.physics.ProjectileData;
 import fr.madu59.ptp.registry.ProjectileRegistry;
 import fr.madu59.ptp.util.PlayerUtils;
 import fr.madu59.ptp.util.RenderUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.joml.Vector3f;
 
 public class PtpClient implements ClientModInitializer {
 
