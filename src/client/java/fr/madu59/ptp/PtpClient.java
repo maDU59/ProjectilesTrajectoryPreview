@@ -6,9 +6,6 @@ import java.util.Optional;
 
 import org.joml.Vector3f;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -42,7 +39,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 
 import fr.madu59.ptp.HandshakeNetworking.HANDSHAKE_C2SPayload;
-import fr.madu59.ptp.HandshakeNetworking.HANDSHAKE_S2CPayload;
 import fr.madu59.ptp.compat.ModCompat;
 import fr.madu59.ptp.config.Option;
 import fr.madu59.ptp.config.SettingsManager;
@@ -57,7 +53,6 @@ import fr.madu59.ptp.util.RenderUtils;
 public class PtpClient implements ClientModInitializer {
 
     private static final Minecraft client = Minecraft.getInstance();
-    public static final Logger LOGGER = LogManager.getLogger("ptpClient");
     private static boolean serverHasMod = false;
     private static KeyMapping itemDropKey;
     private static KeyMapping toggleKey;
@@ -71,33 +66,17 @@ public class PtpClient implements ClientModInitializer {
         ProjectileRegistry.init();
         registerKeyMappings();
 
-        // Reset handshake state on join
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             serverHasMod = false;
 
-            // Always enabled in singleplayer
-            if (client.hasSingleplayerServer() || client.getCurrentServer().isLan()) {
+            if (client.hasSingleplayerServer() || (client.getCurrentServer() != null && client.getCurrentServer().isLan())) {
                 serverHasMod = true;
                 return;
             }
 
-            // Send handshake to server
-            if(ClientPlayNetworking.canSend(HANDSHAKE_C2SPayload.ID)) {
-                LOGGER.info("[PTP] Sending handshake to server...");
-                ClientPlayNetworking.send(new HANDSHAKE_C2SPayload("Check if is installed on server"));
-            }
-            else{
-                LOGGER.info("[PTP] Can't send handshake to server! Server mod might be too old or missing.");
-            }
+            serverHasMod = ClientPlayNetworking.canSend(HANDSHAKE_C2SPayload.ID);
         });
 
-        // Receive handshake reply
-        ClientPlayNetworking.registerGlobalReceiver(HANDSHAKE_S2CPayload.ID,
-            (payload, context) -> {
-                LOGGER.info("[PTP] Received handshake from server!");
-                serverHasMod = true;
-        });
-        
         LevelRenderEvents.COLLECT_SUBMITS.register(PtpClient::renderTrajectories);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
