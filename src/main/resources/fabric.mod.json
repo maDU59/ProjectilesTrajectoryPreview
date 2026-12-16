@@ -19,7 +19,7 @@
 			"fr.madu59.ptp.Ptp"
 		],
 		"client": [
-			"fr.madu59.ptp.PtpClient"
+			"fr.madu59.ptp.client.PtpClient"
 		],
 		"modmenu": [ 
 			"fr.madu59.ptp.config.configscreen.ModMenuApiImpl" 
