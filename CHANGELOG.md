@@ -1,2 +1,4 @@
 # What's new:
-- Fixed potions having the trajectory of exp bottles (@Tanishasharma11)
+- Added a new setting to see other players' trajectories while in spectator mode
+- Bug fixes
+- Removed useless logs
