@@ -1,31 +1,31 @@
 package fr.madu59.ptp.config;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.lang.reflect.Type;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
-
 import fr.madu59.ptp.Ptp;
-
-import java.lang.Math;
-import java.io.*;
-import java.lang.reflect.Type;
-import java.nio.file.*;
-import java.util.*;
-
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.NeutralMob;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
+import fr.madu59.ptp.platform.PlatformHelper;
 
 public class SettingsManager {
 
     public static List<Option<?>> ALL_OPTIONS = new ArrayList<>();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve(Ptp.MOD_ID + ".json");
+    private static final Path CONFIG_PATH = PlatformHelper.getConfigDir().resolve(Ptp.MOD_ID + ".json");
     private static Map<String, String> loadedSettings = loadSettings();
 
     public static Option<Option.State> SHOW_TRAJECTORY = loadOptionWithDefaults(
